@@ -1,1 +1,369 @@
+<!doctype html><html lang="en" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AI Quest Academy</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(#06101ed9,#06101eed),radial-gradient(circle at 15% 10%,#2267ff55,transparent 25%),radial-gradient(circle at 90% 8%,#8b5cf655,transparent 25%),#07111f;color:#fff;font-family:Tahoma,Arial,sans-serif}button{font:inherit}
+.app{max-width:1180px;margin:auto;display:grid;grid-template-columns:220px 1fr 260px;gap:18px;padding:18px}.side,.right{position:sticky;top:18px;align-self:start}.logo{display:flex;gap:10px;align-items:center;margin-bottom:22px}.logoIcon{width:48px;height:48px;border-radius:15px;background:linear-gradient(145deg,#36d1ff,#6555ff);display:grid;place-items:center;font-weight:900;box-shadow:0 8px 0 #2d3ca0}.logo h1{font-size:20px;margin:0}.logo small{color:#9cabca;font-size:10px}.nav{display:grid;gap:8px}.nav button{border:0;background:transparent;color:#c7d1e8;border-radius:14px;padding:12px;text-align:right;font-weight:900}.nav button.active{background:#172542;color:#69d5ff}.teacherMini{margin-top:20px;background:#101a2e;border:1px solid #263a59;border-radius:17px;padding:11px;display:flex;gap:8px;align-items:center}.teacherMini img{width:43px;height:43px;border-radius:12px;object-fit:cover;border:2px solid #58cc02}.teacherMini small{display:block;color:#8fa0bf;font-size:9px}
+.top{position:sticky;top:0;z-index:10;background:#07111fe8;backdrop-filter:blur(7px);padding:8px 0 13px;display:flex;justify-content:space-between}.stats{display:flex;gap:14px;font-weight:900}.hero{background:linear-gradient(135deg,#176bd7,#6438c8);border-radius:23px;padding:22px;box-shadow:0 8px 0 #28378d;margin-bottom:20px;position:relative;overflow:hidden}.hero:after{content:"AI • ML • LLM • AGENT";position:absolute;left:20px;bottom:-8px;font-size:42px;font-weight:900;color:#ffffff12;letter-spacing:4px}.hero h2{margin:5px 0;font-size:25px}.hero p{margin:0;color:#e5edff;line-height:1.8;font-size:13px}
+.world{margin:23px 0 35px}.worldHead{display:flex;justify-content:space-between;background:#101d34;border:1px solid #29476d;border-radius:17px;padding:13px 15px}.worldHead h3{margin:2px 0;font-size:16px}.worldHead small{color:#91a6c8}.path{position:relative;padding:8px 0 35px}.road{position:absolute;left:50%;top:0;bottom:0;width:40px;transform:translateX(-50%);border-radius:99px;background:#15283d;box-shadow:inset 0 0 0 4px #203b58}.road:after{content:"";position:absolute;left:50%;top:8px;bottom:8px;border-left:4px dashed #385b78}.row{height:112px;display:flex;align-items:center;justify-content:center;position:relative;z-index:2}.node{width:74px;height:74px;border-radius:50%;border:4px solid #60996855;background:linear-gradient(#225a32,#173c24);color:#d3ead6;font-size:26px;font-weight:900;display:grid;place-items:center;box-shadow:0 8px 0 #0c2114;position:relative}.node.done{background:linear-gradient(#7aed28,#50c704);color:#fff;box-shadow:0 8px 0 #358f02}.node.current{width:86px;height:86px;background:linear-gradient(#9cff38,#58cc02);border-color:#e8ffc8;box-shadow:0 10px 0 #339401,0 0 0 12px #58cc0224,0 0 38px #58cc0260}.node.locked{background:#30384d;color:#99a3ba;border-color:#4c546a;box-shadow:0 8px 0 #1d2231}.lbl{position:absolute;top:80px;white-space:nowrap;background:#0d1729;border:1px solid #29496c;border-radius:10px;padding:6px 8px;font-size:9px;color:#dcecff}.coin{position:absolute;z-index:5;left:50%;width:52px;height:52px;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle at 35% 28%,#fff5a8 0 8%,#ffd43b 9% 44%,#d89b00 45% 72%,#7d5200 73%);border:4px solid #ffe98b;box-shadow:0 7px 0 #8e6000,0 0 28px #ffd43b55;transition:top .8s ease}.coin:after{content:"AI";position:absolute;inset:0;display:grid;place-items:center;color:#6c4600;font-weight:900}
+.treasure{text-align:center;margin:16px 0 30px}.treasure div{font-size:76px}.treasure b{display:inline-block;background:#241a38;border:1px solid #60467c;border-radius:999px;padding:8px 12px;color:#ffe47e}
+.rightCard{background:#101a2e;border:1px solid #263a59;border-radius:17px;padding:14px;margin-bottom:12px}.metric{display:grid;grid-template-columns:1fr 1fr;gap:8px}.metric div{background:#16223b;border-radius:12px;padding:10px;text-align:center}.metric b{display:block;font-size:19px}.metric small{font-size:9px;color:#98a8c4}
+.modal{position:fixed;inset:0;background:#02050ccc;display:none;align-items:center;justify-content:center;padding:16px;z-index:50}.modal.show{display:flex}.card{width:min(560px,100%);background:#10192e;border:1px solid #30466e;border-radius:23px;overflow:hidden}.cardTop{display:flex;gap:10px;align-items:center;padding:13px;border-bottom:1px solid #263959}.close{border:0;background:none;color:#9fb0cf;font-size:22px}.bar{flex:1;height:9px;background:#253654;border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;width:45%;background:#58cc02}.lessonHead{display:grid;grid-template-columns:90px 1fr;gap:10px;padding:17px 17px 0}.teacher{background:#152440;border:1px solid #304b73;border-radius:16px;padding:8px;text-align:center}.teacher img{width:66px;height:66px;object-fit:cover;border-radius:13px;border:3px solid #58cc02}.teacher b{display:block;font-size:10px;margin-top:4px}.teacher small{font-size:8px;color:#8ea4c7}.topic{min-height:108px;border-radius:16px;background:radial-gradient(circle,#58cc0238,transparent 34%),linear-gradient(145deg,#263d73,#17233e);border:1px solid #344c79;display:grid;place-items:center;font-size:55px}.body{padding:17px}.eyebrow{font-size:9px;color:#65ccff;font-weight:900}.body h2{margin:6px 0;font-size:24px}.body p{color:#c3cce2;line-height:1.8;font-size:13px}.example{background:#192544;border:1px solid #304b78;border-radius:13px;padding:11px;line-height:1.8;font-size:12px;color:#d4e1ff}.action{width:100%;margin-top:11px;border:0;border-radius:12px;padding:12px;background:#58cc02;color:#0b2a00;font-weight:900;box-shadow:0 5px 0 #399701}.quiz{display:none}.quiz.show{display:block}.answers{display:grid;gap:8px;margin-top:11px}.ans{border:2px solid #2c3e61;background:#151f38;color:#fff;border-radius:11px;padding:11px;text-align:right;font-weight:800}.ans.correct{background:#173d20;border-color:#58cc02}.ans.wrong{background:#4a2025;border-color:#ff5b67}.wrong{display:none;margin-top:8px;padding:9px;background:#4a2025;border-radius:10px;font-size:11px}.wrong.show{display:block}.result{display:none;text-align:center;padding:27px 17px}.result.show{display:block}.result .emoji{font-size:85px}.xp{color:#ffd43b;font-weight:900;font-size:18px}.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#1a2946;border:1px solid #36557e;border-radius:11px;padding:10px 13px;font-weight:900;display:none;z-index:70}.toast.show{display:block}
+@media(max-width:980px){.app{grid-template-columns:75px 1fr}.right{display:none}.side .logo h1,.side .logo small,.nav span,.teacherMini>div{display:none}.side .logo{justify-content:center}}@media(max-width:680px){.app{display:block;padding:12px}.side{display:none}.hero h2{font-size:21px}.stats{font-size:12px;gap:8px}.lessonHead{grid-template-columns:76px 1fr}.teacher img{width:56px;height:56px}.topic{min-height:94px}}
 
+.node.current{
+  width:88px!important;height:88px!important;
+  background:linear-gradient(180deg,#5be7ff,#1fb7ff)!important;
+  border-color:#d9f9ff!important;
+  color:#ffffff!important;
+  box-shadow:0 10px 0 #0878ad,0 0 0 13px rgba(44,181,255,.18),0 0 42px rgba(44,181,255,.55)!important;
+}
+.node.current .lbl{border-color:#2cb5ff!important;color:#dff8ff!important}
+.node.done{
+  background:linear-gradient(180deg,#79ed27,#50c704)!important;
+  color:#fff!important;
+  border-color:rgba(218,255,189,.55)!important;
+}
+.node:not(.done):not(.current):not(.locked){
+  background:linear-gradient(180deg,#215b32,#173d24)!important;
+  color:#d1ead5!important;
+}
+.teacherMini{
+  display:block!important;
+  text-align:center;
+  padding:16px!important;
+}
+.teacherMini img{
+  width:118px!important;
+  height:118px!important;
+  border-radius:22px!important;
+  display:block;
+  margin:0 auto 10px;
+  border:4px solid #58cc02!important;
+  box-shadow:0 12px 28px rgba(0,0,0,.26);
+}
+.teacherMini>div{display:block!important}
+.teacherMini b{font-size:15px}
+.teacherMini small{font-size:11px!important;margin-top:4px}
+.mentor-links{
+  margin-top:10px;
+  display:grid;
+  gap:6px;
+  font-size:10px;
+  color:#a9b8d5;
+}
+.mentor-links a{color:#69d5ff;text-decoration:none;word-break:break-word}
+.teacher{
+  padding:10px!important;
+}
+.teacher img{
+  width:86px!important;height:86px!important;
+}
+.teacher b{font-size:12px!important}
+.teacher small{font-size:9px!important}
+
+
+.topic{
+  position:relative;
+  overflow:hidden;
+  padding:10px;
+}
+.topic-visual{
+  width:100%;
+  height:100%;
+  min-height:130px;
+  border-radius:14px;
+  overflow:hidden;
+  position:relative;
+  display:grid;
+  place-items:center;
+  background:
+    radial-gradient(circle at 50% 46%,rgba(88,204,2,.14),transparent 34%),
+    linear-gradient(145deg,#243b70,#14213c);
+}
+.topic-visual svg{width:100%;height:100%;display:block}
+.topic-visual .topic-fallback{
+  position:absolute;
+  font-size:38px;
+  right:12px;
+  bottom:8px;
+  opacity:.28;
+  filter:drop-shadow(0 6px 10px rgba(0,0,0,.3));
+}
+.lesson-copy{
+  font-size:13.5px!important;
+  line-height:1.95!important;
+  margin-bottom:12px!important;
+}
+.key-idea{
+  background:#13233d;
+  border:1px solid #2a4871;
+  border-radius:13px;
+  padding:11px 12px;
+  margin-top:11px;
+  color:#cfe2ff;
+  font-size:12px;
+  line-height:1.75;
+}
+.close{
+  position:relative;
+  z-index:3;
+  width:38px;
+  height:38px;
+  border-radius:50%!important;
+  display:grid;
+  place-items:center;
+  cursor:pointer;
+  background:#18243d!important;
+  border:1px solid #31496d!important;
+}
+.close:hover{background:#243453!important;color:#fff!important}
+@media(max-width:680px){
+  .topic-visual{min-height:112px}
+}
+
+</style></head><body>
+<div class="app"><aside class="side"><div class="logo"><div class="logoIcon">AI</div><div><h1>AI Quest Academy</h1><small>Learn AI step by step</small></div></div><div class="nav"><button class="active">🏠 <span>Learning Path</span></button><button>📚 <span>Lessons</span></button><button>🏆 <span>Badges</span></button><button>🧪 <span>AI Lab</span></button></div><div class="teacherMini">
+  <img src="data:image/jpeg;base64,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" alt="Bardia Arman">
+  <div>
+    <b>Bardia Arman</b>
+    <small>AI Mentor</small>
+    <div class="mentor-links">
+      <a href="mailto:bardia.arman@gmail.com">bardia.arman@gmail.com</a>
+      <a href="https://www.linkedin.com/in/bardiaarman" target="_blank" rel="noopener">linkedin.com/in/bardiaarman</a>
+    </div>
+  </div>
+</div></aside>
+<main><div class="top"><div class="stats"><span>🔥 ۱۲ روز</span><span>💎 <b id="xpTop">۶۸۰ XP</b></span><span>❤️ <b id="heartTop">۵</b></span></div><small style="color:#91a3c2">Student Mode</small></div>
+<div class="hero"><small>AI LEARNING PATH</small><h2>From Zero to Your First AI Project 🚀</h2><p>5 learning worlds, 35 short lessons, quick checks, XP, and a final project. Every correct answer moves you one step closer to becoming an AI Builder.</p></div>
+<div style="display:flex;gap:10px;flex-wrap:wrap;margin:0 0 16px;font-size:10px;color:#b7c4dc">
+<span style="padding:6px 9px;border-radius:999px;background:#50c704;color:#fff">✓ Completed</span>
+<span style="padding:6px 9px;border-radius:999px;background:#2cb5ff;color:#fff">● Current lesson</span>
+<span style="padding:6px 9px;border-radius:999px;background:#30384d;color:#cbd3e5">🔒 Locked</span>
+</div><div id="worlds"></div><div class="treasure"><div>🧰</div><b>Final Treasure: AI Builder Badge 🏆</b></div></main>
+<aside class="right"><div class="rightCard"><h4 style="margin-top:0">🎓 Student Progress</h4><div class="metric"><div><b id="doneMetric">۷</b><small>Lessons Completed</small></div><div><b>35</b><small>کل Lessons</small></div><div><b>۱۲</b><small>Streak</small></div><div><b id="scoreMetric">۶۸۰</b><small>XP</small></div></div></div><div class="rightCard"><h4>🏅 Badges</h4><p style="line-height:2;font-size:12px">🤖 AI Foundations<br>🧠 ML Explorer<br>✨ GenAI Learner<br>🚀 AI Product Builder<br>🏆 Final AI Builder</p></div></aside></div>
+
+<div class="modal" id="modal"><div class="card"><div class="cardTop"><button class="close" id="close">✕</button><div class="bar"><i id="modalProgress"></i></div><b style="color:#ff6673">❤️ <span id="modalHearts">۵</span></b></div>
+<div id="lessonPart"><div class="lessonHead"><div class="teacher"><img src="data:image/jpeg;base64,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"><b>Bardia Arman</b><small>AI Mentor</small></div><div class="topic" id="topicIcon"><div class="topic-visual" id="topicVisual"></div></div></div><div class="body"><div class="eyebrow" id="lessonCat"></div><h2 id="lessonTitle"></h2><p id="lessonText" class="lesson-copy"></p><div class="key-idea" id="lessonKeyIdea"></div><div class="example" id="lessonExample"></div><button class="action" id="startQuiz">QUICK CHECK 🎯</button></div></div>
+<div class="quiz body" id="quiz"><div class="eyebrow">QUICK CHECK</div><h2 id="question"></h2><div class="answers" id="answers"></div><div class="wrong" id="wrongNote">❌ Not quite. Your selection has been reset — try again.</div><button class="action" id="check" disabled>CHECK ANSWER</button></div>
+<div class="result" id="result"><div class="emoji">🥳</div><h2>Great job! Correct answer</h2><p>You moved one step forward on the AI learning path.</p><div class="xp">+25 XP</div><button class="action" id="finish">CONTINUE 🚀</button></div></div></div><div class="toast" id="toast"></div>
+
+<script>
+
+function conceptIllustration(title, icon, category){
+  const safeTitle = String(title).replace(/[<>&"]/g, "");
+  const cat = String(category || "");
+  let motif = "nodes";
+
+  if(/Neural|Deep Learning|Transformer|LLM|NLP|Token|Embedding/i.test(title)) motif="network";
+  else if(/Regression|Loss|Gradient|Precision|Recall|Confusion|Drift/i.test(title)) motif="chart";
+  else if(/Data|Feature|Train|Test|Supervised|Unsupervised|Classification/i.test(title)) motif="data";
+  else if(/RAG|Vector|Tool Calling|Agent|Fine-tuning/i.test(title)) motif="pipeline";
+  else if(/Safety|Privacy|Bias|Fairness|Hallucination/i.test(title)) motif="shield";
+  else if(/Build|Product|Challenge|Evaluation/i.test(title)) motif="rocket";
+
+  const defs = `
+    <defs>
+      <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#5ce1ff"/>
+        <stop offset="100%" stop-color="#6f5cff"/>
+      </linearGradient>
+      <linearGradient id="g2" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#8df53c"/>
+        <stop offset="100%" stop-color="#42b900"/>
+      </linearGradient>
+      <filter id="glow"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    </defs>`;
+
+  let art = "";
+  if(motif==="network"){
+    art = `
+      <g stroke="url(#g1)" stroke-width="2.2" opacity=".8">
+        <line x1="70" y1="38" x2="160" y2="58"/><line x1="70" y1="38" x2="120" y2="116"/>
+        <line x1="160" y1="58" x2="230" y2="35"/><line x1="160" y1="58" x2="218" y2="116"/>
+        <line x1="120" y1="116" x2="218" y2="116"/>
+      </g>
+      <g fill="#d9f8ff" stroke="#63d6ff" stroke-width="4" filter="url(#glow)">
+        <circle cx="70" cy="38" r="10"/><circle cx="160" cy="58" r="12"/><circle cx="230" cy="35" r="10"/>
+        <circle cx="120" cy="116" r="11"/><circle cx="218" cy="116" r="12"/>
+      </g>`;
+  } else if(motif==="chart"){
+    art = `
+      <path d="M35 124 H275 M42 124 V28" stroke="#5e7398" stroke-width="2"/>
+      <path d="M48 111 C76 95 91 103 112 83 S151 53 173 70 S215 99 262 39" fill="none" stroke="url(#g2)" stroke-width="7" stroke-linecap="round" filter="url(#glow)"/>
+      <circle cx="112" cy="83" r="7" fill="#fff"/><circle cx="173" cy="70" r="7" fill="#fff"/><circle cx="262" cy="39" r="7" fill="#fff"/>`;
+  } else if(motif==="data"){
+    art = `
+      <g>
+        <rect x="40" y="30" width="72" height="28" rx="10" fill="#1b3156" stroke="#55cfff"/>
+        <rect x="40" y="72" width="72" height="28" rx="10" fill="#1b3156" stroke="#55cfff"/>
+        <rect x="40" y="114" width="72" height="28" rx="10" fill="#1b3156" stroke="#55cfff"/>
+        <path d="M112 44 H158 M112 86 H158 M112 128 H158" stroke="#88a8d3" stroke-width="3"/>
+        <circle cx="190" cy="86" r="44" fill="#162c4c" stroke="url(#g1)" stroke-width="6"/>
+        <path d="M168 86 L185 103 L216 66" fill="none" stroke="#8df53c" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+      </g>`;
+  } else if(motif==="pipeline"){
+    art = `
+      <rect x="27" y="59" width="63" height="46" rx="13" fill="#18355d" stroke="#55cfff" stroke-width="3"/>
+      <rect x="123" y="45" width="65" height="74" rx="18" fill="#203464" stroke="#8f7cff" stroke-width="3"/>
+      <rect x="222" y="59" width="63" height="46" rx="13" fill="#1c4529" stroke="#8df53c" stroke-width="3"/>
+      <path d="M90 82 H123 M188 82 H222" stroke="#fff" stroke-width="4" stroke-dasharray="7 7"/>
+      <circle cx="155" cy="82" r="11" fill="#fff" opacity=".9"/>`;
+  } else if(motif==="shield"){
+    art = `
+      <path d="M155 24 L231 50 V94 C231 128 205 151 155 166 C105 151 79 128 79 94 V50 Z" fill="#162f55" stroke="url(#g1)" stroke-width="6"/>
+      <path d="M125 91 L147 112 L190 65" fill="none" stroke="#8df53c" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" filter="url(#glow)"/>`;
+  } else if(motif==="rocket"){
+    art = `
+      <path d="M159 26 C194 42 209 71 207 105 L174 137 H140 L108 105 C106 71 123 43 159 26 Z" fill="url(#g1)" stroke="#d7f6ff" stroke-width="4"/>
+      <circle cx="158" cy="77" r="19" fill="#08162a" stroke="#8df53c" stroke-width="5"/>
+      <path d="M137 137 L120 166 L149 151 M178 137 L197 166 L167 151" fill="#ffad32"/>
+      <path d="M153 151 L159 180 L166 151" fill="#ffd43b" filter="url(#glow)"/>`;
+  } else {
+    art = `
+      <g stroke="url(#g1)" stroke-width="3">
+        <circle cx="75" cy="74" r="30" fill="#172f55"/>
+        <circle cx="158" cy="44" r="26" fill="#172f55"/>
+        <circle cx="238" cy="88" r="30" fill="#172f55"/>
+        <line x1="102" y1="65" x2="132" y2="52"/><line x1="181" y1="56" x2="214" y2="76"/>
+      </g>
+      <circle cx="158" cy="120" r="20" fill="url(#g2)" filter="url(#glow)"/>`;
+  }
+
+  return `
+    <svg viewBox="0 0 310 185" role="img" aria-label="${safeTitle} concept illustration">
+      ${defs}
+      <rect width="310" height="185" rx="18" fill="#13233f"/>
+      <circle cx="35" cy="25" r="70" fill="#2b5da4" opacity=".14"/>
+      <circle cx="285" cy="160" r="90" fill="#58cc02" opacity=".08"/>
+      ${art}
+      <text x="20" y="171" fill="#dcecff" font-size="13" font-family="Arial, sans-serif" font-weight="700">${safeTitle}</text>
+    </svg>
+    <div class="topic-fallback">${icon}</div>`;
+}
+
+const lessons=[["What Is AI?", "🤖", "AI Foundations", "Artificial Intelligence refers to systems that can perform tasks such as pattern recognition, prediction, decision-making, or content generation.", "Example: recommendation systems, face recognition, or chatbots.", "What is AI in simple terms?", ["A system that performs intelligent tasks", "Only a physical robot", "A type of internet", "A programming language"], 0], ["Machine Learning", "🧠", "AI Foundations", "Machine Learning is a branch of AI where models learn patterns from data instead of relying only on manually written rules.", "Example: a model that learns to detect fraud from past transactions.", "How does Machine Learning learn?", ["From patterns in data", "Only from manual rules", "Without data", "By increasing internet speed"], 0], ["Data & Features", "🧩", "AI Foundations", "Data is the raw input. Features are the useful properties a model learns from, such as age, income, or number of purchases.", "Good features can significantly improve model performance.", "What is a feature?", ["A useful model input", "The final model output", "A database", "A server"], 0], ["Supervised Learning", "🎯", "AI Foundations", "In supervised learning, the model trains on examples where the correct answer is already known.", "Example: emails labeled Spam or Not Spam.", "What does supervised learning use?", ["Labeled data", "Only unlabeled data", "No data", "Only images"], 0], ["Unsupervised Learning", "🕵️", "AI Foundations", "In unsupervised learning, the model looks for hidden structure or groups without predefined answers.", "Example: grouping customers by behavior.", "What does unsupervised learning do?", ["Finds hidden structure in data", "Uses only known answers", "Builds websites", "Stores files"], 0], ["Classification", "🏷️", "AI Foundations", "Classification predicts a category or class.", "Example: Fraud vs Normal, Cat vs Dog.", "What type of output does classification produce?", ["A category or class", "Always a continuous number", "A PDF file", "An IP address"], 0], ["Regression", "📈", "AI Foundations", "Regression predicts a continuous numerical value.", "Example: house price or next month's sales.", "What is regression mainly used for?", ["Predicting a number", "Predicting a class", "Generating an image", "Encryption"], 0], ["Train / Test Split", "✂️", "AI Foundations", "We split data into training and test sets so the model can be evaluated on data it has not seen before.", "This helps measure true generalization.", "Why do we use a test set?", ["To evaluate unseen data", "To delete the model", "To store images", "To increase RAM"], 0], ["Neural Networks", "🕸️", "Machine Learning", "Neural networks contain layers and weights that learn patterns from data.", "They are the foundation of many modern AI systems.", "What are neural networks made of?", ["Layers and weights", "One fixed rule", "HTML files", "A database"], 0], ["Deep Learning", "🌊", "Machine Learning", "Deep Learning usually refers to multi-layer neural networks that learn complex patterns.", "It is widely used in text, audio, and vision.", "Deep Learning is mainly based on what?", ["Deep neural networks", "Excel", "DNS", "SQL"], 0], ["Loss Function", "📉", "Machine Learning", "A loss function measures how far the model's prediction is from the correct answer.", "Training usually aims to minimize loss.", "What does a loss function measure?", ["Model error", "File size", "UI color", "Number of APIs"], 0], ["Gradient Descent", "⛰️", "Machine Learning", "Gradient Descent adjusts model weights in the direction that reduces error.", "Think of it as walking downhill toward lower loss.", "What does Gradient Descent do?", ["Adjusts weights to reduce error", "Deletes data", "Uploads images", "Builds APIs"], 0], ["Overfitting", "🧠", "Machine Learning", "Overfitting happens when a model performs very well on training data but poorly on new data.", "A good model should generalize, not just memorize.", "What is overfitting?", ["Strong on training data, weak on new data", "Slow internet", "Too many users", "Low RAM"], 0], ["Precision & Recall", "⚖️", "Machine Learning", "Precision asks how many predicted positives were correct. Recall asks how many real positives were successfully found.", "This matters in tasks such as fraud detection or medical screening.", "What does Recall measure?", ["How many real positives were found", "Model speed", "File size", "Number of APIs"], 0], ["Confusion Matrix", "🧮", "Machine Learning", "A Confusion Matrix shows True Positive, False Positive, True Negative, and False Negative counts.", "It helps you understand the type of mistakes a classifier makes.", "What does a Confusion Matrix show?", ["Correct and incorrect prediction types", "Only Accuracy", "Database size", "Server cost"], 0], ["Model Drift", "🌪️", "Machine Learning", "Model Drift occurs when data patterns change over time and an older model becomes less accurate.", "Production models should be monitored over time.", "What is Model Drift?", ["A change in data patterns over time", "A UI change", "A logout event", "A DNS change"], 0], ["NLP", "💬", "Generative AI", "Natural Language Processing is the field of AI focused on understanding and generating human language.", "Examples include translation, summarization, sentiment analysis, and chatbots.", "What does NLP work with?", ["Human language and text", "Only images", "Only tables", "Internet networks"], 0], ["Tokenization", "🔤", "Generative AI", "Tokenization breaks text into smaller units called tokens so models can process language.", "A token is not always a full word.", "What is a token?", ["A unit used to process text", "A password", "A complete model", "A database"], 0], ["Embeddings", "🧭", "Generative AI", "Embeddings convert meaning into numerical vectors. Similar concepts tend to have vectors that are close to each other.", "Embeddings power semantic search and many RAG systems.", "What does an embedding represent?", ["Meaning as a numerical vector", "Only text length", "An API key", "Image color"], 0], ["Transformers", "⚡", "Generative AI", "Transformers use Attention to learn relationships between different parts of an input.", "Most modern LLMs are based on Transformer architectures.", "Transformers are strongly associated with which concept?", ["Attention", "DNS", "CSS Grid", "SQL Join"], 0], ["Large Language Models", "🧠", "Generative AI", "A Large Language Model is trained on large amounts of text and can understand and generate language.", "Common uses include chatbots, summarization, and content generation.", "What does LLM stand for?", ["Large Language Model", "Local Learning Machine", "Linear Logic Model", "Language Login Manager"], 0], ["Prompt Engineering", "✍️", "Generative AI", "Prompt Engineering means designing clear and structured instructions to get better outputs from an AI model.", "Context, role, constraints, and output format often matter.", "What makes a good prompt?", ["Clear goal and context", "Only more words", "No constraints", "One random word"], 0], ["RAG", "📚", "Generative AI", "Retrieval-Augmented Generation retrieves relevant information from an external source and gives it to the model before answering.", "This is useful for company or university knowledge bases.", "What does RAG add?", ["Relevant external knowledge before generation", "Only a larger model", "Faster internet", "CSS files"], 0], ["Vector Databases", "🗃️", "Generative AI", "A Vector Database stores and searches embeddings efficiently.", "It is commonly used for semantic similarity search.", "What type of search is a Vector DB good for?", ["Semantic similarity search", "Filename-only search", "DNS lookup", "CSS selectors"], 0], ["AI Agents", "🕹️", "AI Product", "AI Agents combine a model with tools, memory, and multi-step decision-making to complete goals.", "Example: an agent that reads emails and creates tasks.", "What goes beyond a simple chatbot in an agent?", ["Tools and multi-step actions", "Only static text", "Only images", "No goal"], 0], ["Tool Calling", "🧰", "AI Product", "Tool Calling allows an AI model to invoke an external API or tool using structured requests.", "Example: checking weather or creating a calendar event.", "What does Tool Calling do?", ["Connects a model to external tools", "Deletes the model", "Only changes the UI", "Turns off the database"], 0], ["Fine-tuning", "🛠️", "AI Product", "Fine-tuning continues model training on specialized data to change behavior or improve domain performance.", "It is not always necessary; sometimes prompting or RAG is enough.", "What is Fine-tuning?", ["Additional training on specialized data", "Only changing the prompt", "Building a server", "Compressing images"], 0], ["Evaluation", "🧪", "AI Product", "Evaluation measures the quality of an AI system using clear test sets and metrics.", "For GenAI, quality, correctness, safety, and user experience may all matter.", "Why is evaluation necessary?", ["To measure real system quality", "To change UI colors", "To delete data", "To build a logo"], 0], ["Hallucinations", "🌫️", "AI Product", "A hallucination is a confident-sounding answer that is incorrect or unsupported.", "RAG, validation, and human review can reduce this risk.", "What is an AI hallucination?", ["An incorrect but convincing answer", "A CSS error", "No internet", "A slow phone"], 0], ["AI Safety", "🛡️", "AI Product", "AI Safety focuses on reducing misuse, harmful outputs, sensitive-data exposure, and unintended behavior.", "Safety should be designed into the system from the beginning.", "What is the goal of AI Safety?", ["Reduce risk and misuse", "Only increase speed", "Make UI prettier", "Increase RAM"], 0], ["Bias & Fairness", "⚖️", "AI Product", "Bias can cause models to behave differently or unfairly for different groups.", "Data, model design, and evaluation choices all affect fairness.", "What does fairness in AI relate to?", ["Fair model behavior", "Network speed", "Logo color", "File count"], 0], ["Privacy & AI", "🔐", "AI Product", "AI products should clearly define what data is collected, where it is stored, and who can access it.", "Sensitive information should not be sent to models or logs without a valid reason.", "What is an important privacy principle?", ["Data minimization and protection", "Share all data", "Store everything forever", "Remove authentication"], 0], ["Build Your First AI App", "🚀", "Project Lab", "Choose a small problem, define the user and expected input/output, then build a simple AI-powered prototype.", "The goal is a working demo you can show to a real user.", "What is the first step when building an AI app?", ["Define the problem and user", "Choose the logo color", "Buy a huge server", "Write 100 pages of documentation"], 0], ["AI Product Thinking", "💡", "Project Lab", "AI Product Thinking starts with user value and the problem—not with the model.", "A strong AI feature should be useful, measurable, and appropriate for the level of risk.", "Where does AI Product Thinking start?", ["The user problem", "A bigger model", "More GPUs", "Advertising"], 0], ["Final AI Challenge", "🏆", "Project Lab", "The final challenge reviews the learning path and unlocks the AI Builder badge.", "Finishing the course should be the beginning of building real AI projects.", "What is the main goal of this learning path?", ["Understand and build AI systems", "Memorize terms only", "Collect XP only", "Watch videos only"], 0]]; const worlds=[{"n": "WORLD 1", "t": "AI Foundations", "i": "🤖", "s": 0, "e": 8}, {"n": "WORLD 2", "t": "Machine Learning", "i": "🧠", "s": 8, "e": 16}, {"n": "WORLD 3", "t": "Generative AI & LLMs", "i": "✨", "s": 16, "e": 24}, {"n": "WORLD 4", "t": "AI Product & Responsible AI", "i": "🚀", "s": 24, "e": 32}, {"n": "WORLD 5", "t": "Project Lab", "i": "🏆", "s": 32, "e": 35}]; let completed=7,current=0,selected=null,xp=680,hearts=5;
+
+const modalEl = document.getElementById("modal");
+const lessonPartEl = document.getElementById("lessonPart");
+const quizEl = document.getElementById("quiz");
+const resultEl = document.getElementById("result");
+const topicVisual = document.getElementById("topicVisual");
+const lessonCat = document.getElementById("lessonCat");
+const lessonTitle = document.getElementById("lessonTitle");
+const lessonText = document.getElementById("lessonText");
+const lessonKeyIdea = document.getElementById("lessonKeyIdea");
+const lessonExample = document.getElementById("lessonExample");
+const question = document.getElementById("question");
+const answers = document.getElementById("answers");
+const wrongNote = document.getElementById("wrongNote");
+const check = document.getElementById("check");
+const startQuiz = document.getElementById("startQuiz");
+const finish = document.getElementById("finish");
+const modalProgress = document.getElementById("modalProgress");
+const modalHearts = document.getElementById("modalHearts");
+
+function fa(n){return String(n).replace(/\d/g,d=>"۰۱۲۳۴۵۶۷۸۹"[d])}
+function render(){
+ const root=document.getElementById("worlds"); root.innerHTML="";
+ worlds.forEach((w,wi)=>{const sec=document.createElement("section");sec.className="world";sec.innerHTML=`<div class="worldHead"><div><small>${w.n}</small><h3>${w.t}</h3></div><div style="font-size:26px">${w.i}</div></div><div class="path"><div class="road"></div><div class="coin"></div><div class="rows"></div></div>`;const rows=sec.querySelector(".rows");
+ for(let i=w.s;i<w.e;i++){const l=lessons[i],r=document.createElement("div"),b=document.createElement("button");r.className="row";const done=i<completed,cur=i===completed,locked=i>completed;
+b.className="node "+(done?"done ":"")+(cur?"current ":"")+(locked?"locked ":"");
+b.disabled=locked;
+b.innerHTML=done?"✓":locked?"🔒":l[1];const s=document.createElement("span");s.className="lbl";s.textContent=fa(i+1)+" • "+l[0];b.appendChild(s);if(!locked)b.onclick=()=>openLesson(i);r.appendChild(b);rows.appendChild(r)}root.appendChild(sec)});requestAnimationFrame(updateCoins)}
+function updateCoins(){
+  document.querySelectorAll(".world").forEach((sec,wi)=>{
+    const w=worlds[wi], coin=sec.querySelector(".coin");
+    if(completed>=lessons.length){
+      if(wi===worlds.length-1){
+        coin.style.display="block";
+        const rows=[...sec.querySelectorAll(".row")];
+        const btn=rows[rows.length-1].querySelector(".node");
+        const pr=sec.querySelector(".path").getBoundingClientRect(), br=btn.getBoundingClientRect();
+        coin.style.top=(br.top-pr.top+br.height/2)+"px";
+      } else coin.style.display="none";
+      return;
+    }
+    if(completed<w.s || completed>=w.e){
+      coin.style.display="none";
+      return;
+    }
+    coin.style.display="block";
+    const rows=[...sec.querySelectorAll(".row")];
+    const row=rows[completed-w.s], btn=row.querySelector(".node");
+    const pr=sec.querySelector(".path").getBoundingClientRect(), br=btn.getBoundingClientRect();
+    coin.style.top=(br.top-pr.top+br.height/2)+"px";
+  });
+}
+window.addEventListener("resize",updateCoins);render();
+function openLesson(i){current=i;selected=null;const l=lessons[i];modalEl.classList.add("show");lessonPartEl.style.display="block";quizEl.classList.remove("show");resultEl.classList.remove("show");modalProgress.style.width="45%";topicVisual.innerHTML=conceptIllustration(l[0],l[1],l[2]);
+lessonCat.textContent=l[2];
+lessonTitle.textContent=l[0];
+lessonText.textContent=l[3]+" This lesson focuses on the practical idea behind the concept, why it matters in real AI systems, and how you may encounter it when building or evaluating an AI product.";
+lessonKeyIdea.textContent="Key idea: "+l[4];
+lessonExample.textContent="Example / context: "+l[4];
+question.textContent=l[5];answers.innerHTML="";wrongNote.classList.remove("show");const choiceOrder = l[6].map((text, originalIndex)=>({text, originalIndex}));
+const shift = current % choiceOrder.length;
+let mixedChoices = choiceOrder.slice(shift).concat(choiceOrder.slice(0,shift));
+if(current % 2 === 1) mixedChoices.reverse();
+
+mixedChoices.forEach(choice=>{
+  const b=document.createElement("button");
+  b.className="ans";
+  b.textContent=choice.text;
+  b.dataset.originalIndex=choice.originalIndex;
+  b.onclick=()=>{
+    selected=choice.originalIndex;
+    [...answers.children].forEach(x=>x.style.borderColor="#273d61");
+    b.style.borderColor="#58cc02";
+    check.disabled=false;
+  };
+  answers.appendChild(b);
+});check.disabled=true}
+
+const closeButton = document.getElementById("close");
+closeButton.addEventListener("click", (event)=>{
+  event.preventDefault();
+  event.stopPropagation();
+
+  // Closing a lesson never counts as completion.
+  selected = null;
+  document.getElementById("modal").classList.remove("show");
+  document.getElementById("quiz").classList.remove("show");
+  document.getElementById("result").classList.remove("show");
+  document.getElementById("lessonPart").style.display = "block";
+  document.getElementById("wrongNote").classList.remove("show");
+
+  // Clear any temporary answer state.
+  document.querySelectorAll("#answers .ans").forEach(btn=>{
+    btn.disabled = false;
+    btn.classList.remove("correct","wrong");
+    btn.style.borderColor = "";
+  });
+  document.getElementById("check").disabled = true;
+});
+
+startQuiz.onclick=()=>{lessonPartEl.style.display="none";quizEl.classList.add("show");modalProgress.style.width="78%"};
+check.onclick=()=>{const l=lessons[current],bs=[...answers.children];if(selected===null)return;if(selected!==l[7]){hearts=Math.max(0,hearts-1);heartTop.textContent=fa(hearts);modalHearts.textContent=fa(hearts);bs[selected].classList.add("wrong");wrongNote.classList.add("show");check.disabled=true;setTimeout(()=>{selected=null;bs.forEach(b=>{b.classList.remove("wrong","correct");b.style.borderColor=""});wrongNote.classList.remove("show")},1100);return}bs.forEach((b,j)=>{b.disabled=true;if(j===l[7])b.classList.add("correct")});setTimeout(()=>{quizEl.classList.remove("show");resultEl.classList.add("show");modalProgress.style.width="100%"},450)};
+finish.onclick=()=>{
+  if(current===completed){
+    xp+=25;
+    const wasLast = completed === lessons.length-1;
+    completed = Math.min(lessons.length, completed+1);
+
+    xpTop.textContent = fa(xp)+" XP";
+    doneMetric.textContent = fa(completed);
+    scoreMetric.textContent = fa(xp);
+    modalEl.classList.remove("show");
+
+    setTimeout(()=>{
+      render();
+      toast.textContent = wasLast
+        ? "🏆 Course complete — AI Builder Badge unlocked!"
+        : "🎉 +25 XP — Next lesson unlocked!";
+      toast.classList.add("show");
+      setTimeout(()=>toast.classList.remove("show"),2200);
+    },220);
+    return;
+  }
+  modalEl.classList.remove("show");
+};
+</script></body></html>
