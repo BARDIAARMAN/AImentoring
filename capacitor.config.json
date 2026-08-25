@@ -1,0 +1,9 @@
+{
+  "appId": "com.bardia.aiquestacademy",
+  "appName": "AI Quest Academy",
+  "webDir": "www",
+  "bundledWebRuntime": false,
+  "server": {
+    "androidScheme": "https"
+  }
+}
